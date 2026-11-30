@@ -3,6 +3,7 @@
 // Wspólne elementy wizualne strony głównej, logowania i rejestracji.
 
 import Link from 'next/link';
+import { useRef } from 'react';
 import { motion } from 'motion/react';
 
 export const EASE = [0.22, 1, 0.36, 1] as const;
@@ -63,5 +64,42 @@ export function Backdrop() {
       />
       <div className="pointer-events-none absolute -top-40 left-1/2 h-[600px] w-[1000px] -translate-x-1/2 rounded-full bg-violet-700/20 blur-[140px]" />
     </>
+  );
+}
+
+export function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
+  return (
+    <motion.div
+      className={className}
+      initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
+      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
+      viewport={{ once: true, amount: 0.25 }}
+      transition={{ duration: 0.9, delay, ease: EASE }}
+    >
+      {children}
+    </motion.div>
+  );
+}
+
+export function Spotlight({ children, className = '' }: { children: React.ReactNode; className?: string }) {
+  const ref = useRef<HTMLDivElement>(null);
+  return (
+    <div
+      ref={ref}
+      onMouseMove={(e) => {
+        const el = ref.current;
+        if (!el) return;
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--x', `${e.clientX - r.left}px`);
+        el.style.setProperty('--y', `${e.clientY - r.top}px`);
+      }}
+      className={`group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-white/20 sm:p-8 ${className}`}
+    >
+      <div
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), rgba(167,139,250,0.16), transparent 60%)' }}
+      />
+      <div className="relative">{children}</div>
+    </div>
   );
 }

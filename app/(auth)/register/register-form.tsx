@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { AuthShell, Field, Notice, SubmitButton } from '@/components/auth/auth-shell';
+import { siteHref } from '@/lib/site';
 
 export function RegisterForm() {
   const router = useRouter();
@@ -71,6 +72,18 @@ export function RegisterForm() {
         <SubmitButton loading={loading} loadingText="Tworzenie konta…">
           Zacznij 5 dni za darmo
         </SubmitButton>
+
+        <p className="text-center text-xs leading-relaxed text-white/40">
+          Zakładając konto, przyjmujesz do wiadomości{' '}
+          <Link href={siteHref('/polityka-prywatnosci')} className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white">
+            politykę prywatności
+          </Link>{' '}
+          i zasady{' '}
+          <Link href={siteHref('/cookies')} className="underline decoration-white/30 underline-offset-4 hover:text-white hover:decoration-white">
+            plików cookie
+          </Link>
+          .
+        </p>
 
         <p className="text-center text-sm text-white/45 lg:hidden">
           Masz już konto?{' '}
