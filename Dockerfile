@@ -11,6 +11,8 @@ FROM base AS builder
 WORKDIR /app
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
+# Pliki z public/ muszą być czytelne dla użytkownika nextjs (zrzuty ekranu miały uprawnienia 600).
+RUN chmod -R a+rX /app/public
 ENV NEXT_TELEMETRY_DISABLED=1
 # Adres zastępczy tylko na czas budowania (lib/db wymaga zmiennej przy imporcie);
 # budowanie nie łączy się z bazą, a prawdziwy adres daje compose w czasie działania.

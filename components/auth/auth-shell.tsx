@@ -7,6 +7,7 @@ import Link from 'next/link';
 import { useState } from 'react';
 import { motion, MotionConfig } from 'motion/react';
 import { Backdrop, EASE, Eyebrow, Iridescent, Logo } from '@/components/landing/ui';
+import { siteHref } from '@/lib/site';
 
 interface AuthShellProps {
   desktop?: boolean;
@@ -27,7 +28,7 @@ export function AuthShell({ desktop = false, eyebrow, title, highlight, lead, po
 
         <header className="relative z-10">
           <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-            <Logo href={desktop ? undefined : '/'} />
+            <Logo href={desktop ? undefined : siteHref('/')} />
             {topLink && (
               <p className="text-sm text-white/50">
                 <span className="hidden sm:inline">{topLink.text} </span>

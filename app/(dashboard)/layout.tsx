@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { auth, signOut } from '@/lib/auth';
 import { redirect } from 'next/navigation';
 import { db } from '@/lib/db';
@@ -7,6 +8,9 @@ import { LanguageProvider } from '@/lib/i18n/language-context';
 import { DashboardSidebar } from '@/components/dashboard/dashboard-sidebar';
 import { NotificationBell } from '@/components/dashboard/notification-bell';
 import { AccessExpired, TrialBanner } from '@/components/dashboard/access-notice';
+
+// Panel jest prywatny: wyszukiwarki nie mają go indeksować.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 export default async function DashboardLayout({
   children,

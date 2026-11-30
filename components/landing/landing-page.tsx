@@ -1,50 +1,16 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef, useState } from 'react';
-import { motion, MotionConfig, useScroll, useTransform, useMotionValueEvent } from 'motion/react';
+import { useRef } from 'react';
+import { motion, MotionConfig, useScroll, useTransform } from 'motion/react';
 import { HeroVisual } from './hero-visual';
 import { OrderDemo } from './order-demo';
-import { Backdrop, EASE, Eyebrow, Iridescent, Logo } from './ui';
+import { Backdrop, EASE, Eyebrow, Iridescent, Reveal, Spotlight } from './ui';
+import { Footer, Nav } from './site-chrome';
+import { FAQ, STEPS } from './content';
+import { appHref } from '@/lib/site';
 
 // ---------- elementy wspólne ----------
-
-function Reveal({ children, delay = 0, className = '' }: { children: React.ReactNode; delay?: number; className?: string }) {
-  return (
-    <motion.div
-      className={className}
-      initial={{ opacity: 0, y: 32, filter: 'blur(8px)' }}
-      whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-      viewport={{ once: true, amount: 0.25 }}
-      transition={{ duration: 0.9, delay, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-function Spotlight({ children, className = '' }: { children: React.ReactNode; className?: string }) {
-  const ref = useRef<HTMLDivElement>(null);
-  return (
-    <div
-      ref={ref}
-      onMouseMove={(e) => {
-        const el = ref.current;
-        if (!el) return;
-        const r = el.getBoundingClientRect();
-        el.style.setProperty('--x', `${e.clientX - r.left}px`);
-        el.style.setProperty('--y', `${e.clientY - r.top}px`);
-      }}
-      className={`group relative h-full overflow-hidden rounded-3xl border border-white/10 bg-white/[0.03] p-6 transition-colors duration-300 hover:border-white/20 sm:p-8 ${className}`}
-    >
-      <div
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: 'radial-gradient(420px circle at var(--x) var(--y), rgba(167,139,250,0.16), transparent 60%)' }}
-      />
-      <div className="relative">{children}</div>
-    </div>
-  );
-}
 
 const ICONS = {
   rx: 'M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z',
@@ -74,41 +40,6 @@ function IconBadge({ name, tone }: { name: keyof typeof ICONS; tone: string }) {
 }
 
 // ---------- sekcje ----------
-
-function Nav() {
-  const { scrollY } = useScroll();
-  const [scrolled, setScrolled] = useState(false);
-  useMotionValueEvent(scrollY, 'change', (v) => setScrolled(v > 24));
-
-  return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-300 ${
-        scrolled ? 'border-b border-white/10 bg-[#05060a]/70 backdrop-blur-xl' : 'border-b border-transparent'
-      }`}
-    >
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6">
-        <Logo href="/" />
-        <nav className="hidden items-center gap-8 text-sm text-white/60 md:flex">
-          <a href="#funkcje" className="transition-colors hover:text-white">Funkcje</a>
-          <a href="#demo" className="transition-colors hover:text-white">Zlecenia</a>
-          <a href="#jak-dziala" className="transition-colors hover:text-white">Jak to działa</a>
-          <a href="#faq" className="transition-colors hover:text-white">FAQ</a>
-        </nav>
-        <div className="flex items-center gap-2">
-          <Link href="/login" className="hidden rounded-full px-4 py-2 text-sm text-white/70 transition-colors hover:text-white sm:block">
-            Zaloguj się
-          </Link>
-          <Link
-            href="/register"
-            className="rounded-full bg-white px-4 py-2 text-sm font-semibold text-[#05060a] transition-transform hover:scale-[1.03]"
-          >
-            Załóż konto
-          </Link>
-        </div>
-      </div>
-    </header>
-  );
-}
 
 const HEADLINE = ['Twój', 'salon', 'optyczny.'];
 
@@ -161,18 +92,18 @@ function Hero() {
             transition={{ duration: 0.8, delay: 1.2 }}
           >
             <Link
-              href="/register"
+              href={appHref('/register')}
               className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full bg-white px-7 py-3.5 font-semibold text-[#05060a] shadow-[0_0_40px_rgba(167,139,250,0.35)] transition-transform hover:scale-[1.03]"
             >
               Wypróbuj 5 dni za darmo
               <span className="transition-transform group-hover:translate-x-1">→</span>
             </Link>
-            <a
-              href="#demo"
+            <Link
+              href="/funkcje"
               className="inline-flex items-center gap-2 rounded-full border border-white/15 px-7 py-3.5 font-medium text-white/80 transition-colors hover:border-white/30 hover:text-white"
             >
-              Zobacz, jak działa
-            </a>
+              Zobacz program
+            </Link>
           </motion.div>
 
           <motion.ul
@@ -405,13 +336,6 @@ function Demo() {
   );
 }
 
-const STEPS = [
-  { title: 'Klient i wizyta', desc: 'Dodajesz klienta i umawiasz wizytę. Przypomnienie SMS ustawiasz jednym polem.' },
-  { title: 'Zlecenie', desc: 'Recepta, oprawka i szkła. Towar z magazynu, suma i zaliczka liczone automatycznie.' },
-  { title: 'Wydruk i odbiór', desc: 'Drukujesz zlecenie dla klienta. Zmieniasz status, gdy okulary są gotowe.' },
-  { title: 'Opinia w Google', desc: 'Klient dostaje SMS z linkiem do opinii. Twoja ocena rośnie bez dodatkowej pracy.' },
-];
-
 function Steps() {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start 75%', 'end 55%'] });
@@ -471,45 +395,21 @@ function Deploy() {
           <Spotlight>
             <div className="mb-5 flex items-center justify-between">
               <IconBadge name="box" tone="bg-violet-400/10 text-violet-300" />
-              <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs text-violet-200">Wkrótce</span>
+              <span className="rounded-full border border-violet-400/30 bg-violet-400/10 px-3 py-1 text-xs text-violet-200">Licencja bezterminowa</span>
             </div>
             <h3 className="text-2xl font-semibold text-white">Na Windows</h3>
             <p className="mt-3 leading-relaxed text-white/55">
-              Instalator z lokalną bazą danych. Dane zostają na komputerze w salonie.
+              Instalator z lokalną bazą danych. Dane zostają na komputerze w salonie, a po aktywacji program działa bez internetu.
             </p>
+            <Link href="/wersja-windows" className="mt-4 inline-block text-sm text-white/80 underline decoration-white/30 underline-offset-4 hover:decoration-white">
+              Więcej o wersji Windows →
+            </Link>
           </Spotlight>
         </Reveal>
       </div>
     </section>
   );
 }
-
-const FAQ = [
-  {
-    q: 'Czy muszę coś instalować?',
-    a: 'Nie. Wersja w chmurze działa w przeglądarce. Wersja instalowana na Windows z lokalną bazą danych jest w przygotowaniu.',
-  },
-  {
-    q: 'Jakich dostawców SMS mogę użyć?',
-    a: 'SMSAPI.pl i SMSPlanet. Potrzebujesz własnego konta u wybranego dostawcy — klucz wpisujesz w ustawieniach salonu.',
-  },
-  {
-    q: 'Czy SMS-y wysyłają się same?',
-    a: 'Tak. Przypomnienia o wizytach i prośby o opinię po wizycie wysyłają się automatycznie o ustalonej porze. Prośbę o opinię po odbiorze okularów wysyłasz jednym kliknięciem.',
-  },
-  {
-    q: 'Czy system pilnuje stanu magazynu?',
-    a: 'Tak. Gdy wybierasz soczewki lub oprawkę z magazynu w zleceniu, stan zmniejsza się przy zapisie, a po usunięciu zlecenia wraca. Gdy szkła albo oprawki nie ma na stanie, oznaczasz ten element jako „do zamówienia” — lista zleceń pokazuje, na co czekasz.',
-  },
-  {
-    q: 'Ile kosztuje i jak zacząć?',
-    a: 'Zakładasz konto i przez 5 dni korzystasz za darmo ze wszystkich funkcji. Po tym czasie skontaktuj się z nami — ustalimy warunki i przedłużymy dostęp. Twoje dane zostają zapisane.',
-  },
-  {
-    q: 'Czy mogę wydrukować zlecenie dla klienta?',
-    a: 'Tak. Wydruk ma część dla salonu i część dla klienta: receptę, ceny, zaliczkę i kwotę do zapłaty.',
-  },
-];
 
 function Faq() {
   return (
@@ -558,34 +458,17 @@ function FinalCta() {
         </p>
         <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Link
-            href="/register"
+            href={appHref('/register')}
             className="rounded-full bg-white px-8 py-4 font-semibold text-[#05060a] shadow-[0_0_50px_rgba(167,139,250,0.4)] transition-transform hover:scale-[1.03]"
           >
             Wypróbuj 5 dni za darmo →
           </Link>
-          <Link href="/login" className="rounded-full border border-white/15 px-8 py-4 font-medium text-white/80 transition-colors hover:text-white">
+          <Link href={appHref('/login')} className="rounded-full border border-white/15 px-8 py-4 font-medium text-white/80 transition-colors hover:text-white">
             Mam już konto
           </Link>
         </div>
       </Reveal>
     </section>
-  );
-}
-
-function Footer() {
-  return (
-    <footer className="border-t border-white/5 py-10">
-      <div className="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 text-sm text-white/40 sm:flex-row sm:px-6">
-        <span className="font-medium text-white/70">OptykCRM</span>
-        <nav className="flex flex-wrap justify-center gap-6">
-          <a href="#funkcje" className="hover:text-white">Funkcje</a>
-          <a href="#demo" className="hover:text-white">Zlecenia</a>
-          <a href="#faq" className="hover:text-white">FAQ</a>
-          <Link href="/login" className="hover:text-white">Logowanie</Link>
-        </nav>
-        <p>© {new Date().getFullYear()} OptykCRM</p>
-      </div>
-    </footer>
   );
 }
 

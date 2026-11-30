@@ -1,0 +1,49 @@
+# OptykCRM
+
+> OptykCRM to program (CRM) dla salonów optycznych w Polsce. Prowadzi klientów, wizyty, zlecenia na okulary z receptą, magazyn oprawek i soczewek oraz inwentaryzację. Wysyła SMS-y z przypomnieniami o wizytach i prośbami o opinię w Google. Działa w przeglądarce (app.optykcrm.pl) albo jako program na Windows z lokalną bazą danych. Interfejs jest po polsku. Nowe konto w chmurze ma 5 dni za darmo, bez karty płatniczej; potem warunki są ustalane indywidualnie.
+
+Dla kogo: salony optyczne i optycy w całej Polsce. Czego program nie robi: nie jest programem księgowym, nie obsługuje kasy fiskalnej, NFZ ani e-recepty.
+
+Pełna treść w jednym pliku: https://optykcrm.pl/llms-full.txt
+
+## Program
+
+- [Program dla optyka](https://optykcrm.pl/program-dla-optyka): czym kierować się przy wyborze programu dla salonu optycznego i co ma OptykCRM
+- [Funkcje i zrzuty ekranu](https://optykcrm.pl/funkcje): przegląd wszystkich funkcji ze zrzutami ekranu
+- [Jak to działa](https://optykcrm.pl/jak-to-dziala): od wizyty do opinii w Google, pierwsze kroki po założeniu konta
+- [Wersja na Windows](https://optykcrm.pl/wersja-windows): lokalna baza, praca bez internetu po aktywacji, licencja bezterminowa na 1 komputer
+- [Cennik](https://optykcrm.pl/cennik): 5 dni za darmo, potem warunki ustalane indywidualnie
+- [Pytania i odpowiedzi](https://optykcrm.pl/pytania): najczęstsze pytania o program
+- [Kontakt](https://optykcrm.pl/kontakt)
+- [Załóż konto](https://app.optykcrm.pl/register): 5 dni za darmo (panel działa na subdomenie app.optykcrm.pl)
+
+## Funkcje
+
+- [Zlecenia na okulary z receptą](https://optykcrm.pl/funkcje/zlecenia-okularowe): recepta OP/OL (SPH, CYL, oś, ADD, PD), oprawka, szkła, usługi, zaliczka, kwota do zapłaty
+- [Karta klienta](https://optykcrm.pl/funkcje/karta-klienta): dane klienta, zgoda na SMS, historia wizyt i zleceń
+- [SMS-y: przypomnienia i opinie Google](https://optykcrm.pl/funkcje/sms-przypomnienia-i-opinie): automatyczne przypomnienia o wizytach, prośby o opinię, wysyłki grupowe przez SMSAPI.pl lub SMSPlanet
+- [Magazyn optyczny](https://optykcrm.pl/funkcje/magazyn-optyczny): stan oprawek, szkieł, soczewek i akcesoriów zmienia się razem ze zleceniami
+- [Inwentaryzacja](https://optykcrm.pl/funkcje/inwentaryzacja): spis z natury z wydrukiem
+- [Wydruk zlecenia](https://optykcrm.pl/funkcje/wydruk-zlecenia): A5 lub koperta C5, część dla salonu i odcinek dla klienta
+
+## Poradnik
+
+- [Poradnik](https://optykcrm.pl/poradnik): praktyczne porady dla salonów optycznych
+- [Jak ograniczyć nieodbyte wizyty](https://optykcrm.pl/poradnik/jak-ograniczyc-nieodbyte-wizyty)
+- [Jak zbierać opinie w Google w salonie optycznym](https://optykcrm.pl/poradnik/jak-zbierac-opinie-google-salon-optyczny)
+- [Zlecenia na okulary bez papieru](https://optykcrm.pl/poradnik/zlecenia-na-okulary-bez-papieru)
+- [Inwentaryzacja w salonie optycznym](https://optykcrm.pl/poradnik/inwentaryzacja-w-salonie-optycznym)
+
+## Informacje prawne
+
+- [Polityka prywatności](https://optykcrm.pl/polityka-prywatnosci)
+- [Pliki cookie](https://optykcrm.pl/cookies)
+
+## Najważniejsze fakty
+
+- Zlecenia: okulary do dali, do bliży, progresywne (dwie tabele recepty), soczewki kontaktowe; numer ZL/rok/numer albo własny; element „do zamówienia”.
+- Magazyn: stan zmniejsza się przy zapisie zlecenia i wraca po jego usunięciu; historia ruchów magazynowych.
+- SMS: z konta salonu u dostawcy (SMSAPI.pl lub SMSPlanet); szablony wiadomości; status wysłany/błąd z ponowieniem.
+- Dane każdego salonu są oddzielone od danych innych salonów; serwer w Unii Europejskiej (Finlandia); bez analityki i reklam.
+- Wersja Windows: jednorazowa aktywacja przez internet, potem praca bez internetu; licencja bezterminowa; 1 komputer na konto; dla kont opłaconych.
+- Panel i logowanie (app.optykcrm.pl) nie są publiczne i nie powinny być indeksowane.
