@@ -1,0 +1,18 @@
+# Plik trafia na serwer Mikrus do /root/docker/eximcars/proxy/sites/optykcrm.caddy – wspólne proxy Caddy (repo eximcars, deploy/proxy)
+# dołącza go przez `import /etc/caddy/sites/*.caddy`. Snippet `naglowki` jest zdefiniowany w głównym Caddyfile proxy.
+# Certyfikaty Cloudflare Origin: /root/docker/eximcars/proxy/certs/optykcrm.pl.pem i .key. Kontener optyk_crm_app musi słuchać na 127.0.0.1:3000.
+
+# Strona informacyjna (optykcrm.pl) i panel (app.optykcrm.pl) to ta sama aplikacja. Rozdziela je sama po nazwie domeny
+# (proxy.ts). Certyfikat Origin obejmuje też *.optykcrm.pl. Host jest przekazywany dalej bez zmian (reverse_proxy domyślnie).
+# www → adres bez www (jeden adres dla wyszukiwarek, jak w eximcars).
+www.optykcrm.pl {
+	tls /certs/optykcrm.pl.pem /certs/optykcrm.pl.key
+	redir https://optykcrm.pl{uri} permanent
+}
+
+optykcrm.pl, app.optykcrm.pl {
+	tls /certs/optykcrm.pl.pem /certs/optykcrm.pl.key
+	import naglowki
+	encode zstd gzip
+	reverse_proxy 127.0.0.1:3000
+}

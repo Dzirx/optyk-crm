@@ -48,3 +48,24 @@ PROJEKT.md
 results2.csv
 # Seed skompilowany dla obrazu Docker (scripts/build-seed.mjs)
 /dist
+
+# Listy kontaktowe salonów (dane kontaktowe – nie do repozytorium)
+salony_*.csv
+
+# Klucze prywatne i dane dostępu do serwera – nigdy do repozytorium ani do obrazu
+*.key
+mikrus.env
+
+# Klucze licencji i inne pliki z kluczami (generuje scripts/generate-license-keys.mjs)
+desktop/src/license-public-key.js
+*-key.js
+*.p12
+*.pfx
+*.p8
+*.keystore
+*.jks
+id_rsa*
+id_ed25519*
+
+# Katalogi budowania testów i podglądów (NEXT_DIST_DIR)
+/.next-*

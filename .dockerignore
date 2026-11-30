@@ -15,4 +15,9 @@ tsconfig.tsbuildinfo
 desktop
 tests
 results2.csv
+salony_*.csv
 *.log
+*.key
+*.pem
+mikrus.env
+deploy

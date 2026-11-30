@@ -88,6 +88,50 @@ Uwaga: `db push` bez `--accept-data-loss` zatrzyma start, gdy zmiana schematu us
 
 Baza PostgreSQL musi być dostępna pod `DATABASE_URL`. Przykładowy plik `docker-optyk.yaml` pokazuje układ z bazą i aplikacją.
 
+### Serwer produkcyjny: Cloudflare + wspólny Caddy (Mikrus)
+
+Strona informacyjna i panel to **jedna aplikacja i jeden kontener**. Rozdziela je nazwa domeny:
+
+| Domena | Co pokazuje |
+|---|---|
+| `optykcrm.pl`, `www.optykcrm.pl` | strona informacyjna: `/`, `/funkcje`, `/jak-to-dziala`, `/kontakt`, `/polityka-prywatnosci`, `/cookies`. Próby wejścia w panel i logowanie są przekierowywane na `app.optykcrm.pl`. |
+| `app.optykcrm.pl` | panel i logowanie: `/login`, `/register`, `/dashboard`, `/customers`, `/visits`, `/work-orders`, `/inventory`, `/messages`, `/settings`, `/admin`. Strona informacyjna jest przekierowywana na `optykcrm.pl`, a `/` prowadzi do panelu lub logowania. Cała domena ma `noindex`. |
+
+Reguły rozdziału są w `lib/host-routing.ts` (z testami `tests/unit/host-routing.test.ts`) i działają w `proxy.ts`. Na `localhost` i w wersji Windows podziału nie ma.
+API (`/api/*`) działa na obu domenach. Wersja Windows aktywuje licencję pod `https://optykcrm.pl/api/license/activate`, więc ten adres zostaje bez przekierowań.
+
+```
+Przeglądarka → Cloudflare (HTTPS) → Caddy na serwerze (80/443, certyfikat Cloudflare Origin)
+             → kontener optyk_crm_app na 127.0.0.1:3000 → baza optyk_crm_postgres
+```
+
+| Element | Gdzie | Opis |
+|---|---|---|
+| Aplikacja i baza | `/root/docker/optyk/docker-crm-optyk.yaml` | Aplikacja publikuje port tylko na `127.0.0.1:3000`. Plik `docker-optyk.yaml` w repozytorium to przykład, a nie kopia pliku z serwera. |
+| Proxy Caddy | `/root/docker/eximcars/proxy/` | Wspólne dla wszystkich stron. Nie należy do tego projektu. Nie zmieniaj jego `Caddyfile`. |
+| Plik strony | `/root/docker/eximcars/proxy/sites/optykcrm.caddy` | Kopia pliku `deploy/optykcrm.caddy` z repozytorium (trzy nazwy: główna, `www`, `app`). Caddy wczytuje go przez `import`. |
+| Certyfikat | `/root/docker/eximcars/proxy/certs/optykcrm.pl.pem` i `.key` | Cloudflare Origin Certificate dla `optykcrm.pl` i `*.optykcrm.pl`, ważny do 2041. |
+| Cloudflare | DNS, SSL/TLS | Rekordy `optykcrm.pl`, `www` i `app` z włączonym proxy. Tryb SSL: **Full (Strict)**. Tryb Flexible wpada w pętlę przekierowań. |
+| `.env` na serwerze | `/root/docker/optyk/.env` | `APP_URL=https://app.optykcrm.pl` (z niego biorą się `NEXTAUTH_URL` i `NEXT_PUBLIC_APP_URL`). Dane operatora na stronach prawnych: `FIRMA_NAZWA`, `FIRMA_ADRES`, `FIRMA_NIP`, `CONTACT_EMAIL`, `CONTACT_PHONE`. |
+
+Klucz prywatny (`*.key`), certyfikat (`*.pem`) i `mikrus.env` są w `.gitignore` i `.dockerignore`. Nie dodawaj ich do repozytorium ani do obrazu.
+
+**Nowa wersja aplikacji.** Zmień tag obrazu w `docker-crm-optyk.yaml` na serwerze i uruchom:
+`docker compose -f docker-crm-optyk.yaml up -d app`.
+Zmienia się tylko kontener aplikacji. Baza i Caddy zostają bez zmian.
+
+**Zmiana pliku strony Caddy.** Skopiuj `deploy/optykcrm.caddy` do `sites/` na serwerze, a potem:
+```bash
+cd /root/docker/eximcars/proxy
+docker compose exec -T caddy caddy validate --config /etc/caddy/Caddyfile   # musi zwrócić „Valid configuration”
+docker compose exec -T caddy caddy reload   --config /etc/caddy/Caddyfile
+```
+Bez poprawnej walidacji nie przeładowuj Caddy. Błąd w pliku wpływa na wszystkie strony na serwerze.
+
+**Nowy certyfikat.** Cloudflare → SSL/TLS → Origin Server → Create Certificate (hosty `optykcrm.pl, *.optykcrm.pl`). Zapisz `optykcrm.pl.pem` i `optykcrm.pl.key`, skopiuj je do `proxy/certs/` (uprawnienia `600`) i przeładuj Caddy. Klucz widać w panelu tylko raz.
+
+**Logowanie na serwer.** Serwer wymaga klucza SSH i hasła roota. Szczegóły dotyczące przełączenia z portu 80 na Caddy: `deploy/PRZELACZENIE-NA-PROXY.md`.
+
 ### Zaplanowane SMS
 
 SMS z przypomnieniem i prośbą o opinię wysyła wbudowany harmonogram. Serwer w trybie produkcyjnym uruchamia go sam przy starcie (`instrumentation.ts`) i co 5 minut sprawdza zaległe SMS-y. Na serwerze nie trzeba ustawiać crona.
